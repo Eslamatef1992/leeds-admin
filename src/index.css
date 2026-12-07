@@ -187,3 +187,8 @@ fieldset.pack legend { padding: 0 6px; font-weight: 600; font-size: 13px; }
 .banner-preview .txt b { font-size: 26px; font-weight: 400; font-family: Georgia, serif; }
 .banner-preview .txt small { opacity: .7; }
 @media (max-width: 800px) { .mode-pick { grid-template-columns: 1fr; } }
+fieldset.view-images { grid-template-columns: repeat(3, 1fr); }
+fieldset.view-images .wide-note { grid-column: 1 / -1; }
+fieldset.view-images > div { display: grid; gap: 6px; align-content: start; }
+fieldset.view-images .file-input img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
+@media (max-width: 900px) { fieldset.view-images { grid-template-columns: 1fr; } }

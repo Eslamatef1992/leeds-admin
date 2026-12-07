@@ -4,6 +4,7 @@ import { useUi } from '../i18n';
 import { api, fileUrl, uploadFile } from '../api';
 import { Link } from 'react-router-dom';
 import ImageManager from '../components/ImageManager';
+import FileInput from '../components/FileInput';
 import { useMe } from '../me';
 
 const LISTED = ['model', 'size', 'color', 'finish', 'body_type', 'cut', 'effect', 'thickness', 'roughness', 'faces'];
@@ -26,7 +27,7 @@ function ListSelect({ value, options, onChange, required, t, groups }) {
 const EMPTY = { code: '', model: '', size: '', color: '', color_family: '', finish: 'MT', body_type: 'PORCELAIN', cut: 'RECT', effect: '',
   thickness: '', roughness: '', faces: '', factory: '', reference_code: '', description: '', description_ar: '', cover_image: '',
   featured: 0, status: 'published', sort_order: 0,
-  pack_unit: 'M2', box_pieces: '', box_m2: '', box_weight: '', pallet_boxes: '', pallet_weight: '' };
+  image_3d: '', image_floor: '', pack_unit: 'M2', box_pieces: '', box_m2: '', box_weight: '', pallet_boxes: '', pallet_weight: '' };
 
 const FIELDS = [
   ['code', 'f_code'], ['model', 'f_model'], ['size', 'f_size'], ['color', 'f_color'],
@@ -184,6 +185,19 @@ export default function ProductForm() {
           <label>{t('pk_box_kg')}<input type="number" min="0" step="0.01" value={p.box_weight} onChange={set('box_weight')} /></label>
           <label>{t('pk_pallet_boxes')}<input type="number" min="0" step="1" value={p.pallet_boxes} onChange={set('pallet_boxes')} /></label>
           <label>{t('pk_pallet_kg')}<input type="number" min="0" step="0.01" value={p.pallet_weight} onChange={set('pallet_weight')} placeholder={palletKgHint} /></label>
+        </fieldset>
+        <fieldset className="wide pack view-images">
+          <legend>{t('view_images')}</legend>
+          <p className="muted small wide-note">{t('view_images_note')}</p>
+          <div><span className="label">{t('vi_default')}</span>
+            <FileInput value={p.cover_image} onChange={(url) => setP({ ...p, cover_image: url })} />
+            <small className="muted">{t('vi_default_hint')}</small></div>
+          <div><span className="label">{t('vi_3d')}</span>
+            <FileInput value={p.image_3d} onChange={(url) => setP({ ...p, image_3d: url })} />
+            <small className="muted">{t('vi_3d_hint')}</small></div>
+          <div><span className="label">{t('vi_floor')}</span>
+            <FileInput value={p.image_floor} onChange={(url) => setP({ ...p, image_floor: url })} />
+            <small className="muted">{t('vi_floor_hint')}</small></div>
         </fieldset>
         <div className="wide">
           <span className="label">{t('images')}</span>
