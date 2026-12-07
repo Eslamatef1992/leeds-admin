@@ -113,3 +113,23 @@ input, select, textarea { color: var(--text); }
   .side { position: static; height: auto; } .side nav { flex-direction: row; overflow-x: auto; }
   .main { padding: 20px; } .two-col { grid-template-columns: 1fr; } .toolbar { flex-direction: column; } .toolbar select { width: 100%; }
 }
+
+/* Product images */
+.img-manager { display: grid; gap: 12px; margin: 6px 0 10px; }
+.dropzone { border: 1.5px dashed var(--line); border-radius: 12px; padding: 26px; text-align: center; cursor: pointer; display: grid; gap: 4px; background: var(--panel2); transition: .2s; }
+.dropzone:hover, .dropzone.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel2)); }
+.dropzone small { color: var(--muted); }
+.muted.small, p.small { font-size: 12px; margin: 0; }
+.gallery figure.is-cover { outline: 2px solid var(--accent); }
+.img-wrap { position: relative; }
+.cover-badge, .pending-badge { position: absolute; top: 8px; inset-inline-start: 8px; background: var(--accent); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+.pending-badge { inset-inline-start: auto; inset-inline-end: 8px; background: rgba(0,0,0,.6); }
+.img-tools { padding: 8px; display: grid; gap: 6px; }
+.img-tools select { padding: 5px 6px; font-size: 12px; }
+.img-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+.img-btns button { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+.img-btns button:disabled { opacity: .35; cursor: default; }
+.img-btns button.danger { color: #c0392b; }
+.img-count { display: inline-block; margin-inline-start: 6px; font-size: 11px; color: var(--muted); }
+.thumb-cell { position: relative; width: 40px; }
+.thumb-cell .img-count { position: absolute; bottom: -4px; inset-inline-end: -8px; margin: 0; background: var(--text); color: var(--panel); border-radius: 999px; font-size: 10px; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 4px; }

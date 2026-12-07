@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useUi } from '../i18n';
 import { api, fileUrl, uploadFile } from '../api';
-import FileInput from '../components/FileInput';
+import ImageManager from '../components/ImageManager';
 
 const EMPTY = { code: '', model: '', size: '', color: '', color_family: '', finish: 'MT', body_type: 'PORCELAIN', cut: 'RECT', effect: '',
   thickness: '', roughness: '', faces: '', factory: '', reference_code: '', description: '', description_ar: '', cover_image: '',
@@ -25,6 +25,8 @@ export default function ProductForm() {
   const [err, setErr] = useState('');
   const [saved, setSaved] = useState('');
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [queued, setQueued] = useState([]); // images picked before a new product is saved
 
   const load = () => api(`/admin/products/${id}`).then((d) => {
     const { images: im, downloads: dl, ...rest } = d;
@@ -40,18 +42,57 @@ export default function ProductForm() {
     try {
       const { id: _i, slug: _s, created_at: _c, updated_at: _u, ...body } = p;
       if (id) { await api(`/admin/products/${id}`, { method: 'PUT', body }); setSaved(t('saved')); }
-      else { const r = await api('/admin/products', { method: 'POST', body }); nav(`/products/${r.id}`, { replace: true }); }
+      else {
+        const r = await api('/admin/products', { method: 'POST', body });
+        if (queued.length) {
+          const urls = await uploadAll(queued.map((q) => q.file));
+          await api(`/admin/products/${r.id}/images`, { method: 'POST', body: { items: urls.map((url, i) => ({ url, kind: queued[i].kind })) } });
+        }
+        nav(`/products/${r.id}`, { replace: true });
+      }
     } catch (x) { setErr(x.message); }
     setBusy(false);
   };
 
-  const addImages = async (files, kind) => {
-    for (const f of files) {
-      const { url } = await uploadFile(f);
-      await api(`/admin/products/${id}/images`, { method: 'POST', body: { url, kind } });
-    }
-    load();
+  /** Upload files three at a time, keeping their order. */
+  const uploadAll = async (files) => {
+    const urls = new Array(files.length); let next = 0;
+    const worker = async () => { while (next < files.length) { const n = next++; urls[n] = (await uploadFile(files[n])).url; } };
+    await Promise.all([worker(), worker(), worker()]);
+    return urls;
   };
+  const addImages = async (files) => {
+    if (!id) {
+      setQueued((q) => [...q, ...files.map((file) => ({ key: `${file.name}-${file.size}-${Math.random()}`, file, kind: 'gallery', pending: true, preview: URL.createObjectURL(file) }))]);
+      return;
+    }
+    setUploading(true); setErr('');
+    try {
+      const urls = await uploadAll(files);
+      await api(`/admin/products/${id}/images`, { method: 'POST', body: { items: urls.map((url) => ({ url, kind: 'gallery' })) } });
+      await load();
+    } catch (x) { setErr(x.message); }
+    setUploading(false);
+  };
+  const removeImage = async (im) => {
+    if (!id) return setQueued((q) => q.filter((x) => x !== im));
+    await api(`/admin/products/${id}/images/${im.id}`, { method: 'DELETE' }); load();
+  };
+  const setCover = async (im) => { await api(`/admin/products/${id}/cover`, { method: 'PUT', body: { url: im.url } }); load(); };
+  const moveImage = async (i, dir) => {
+    const list = [...(id ? images : queued)];
+    [list[i], list[i + dir]] = [list[i + dir], list[i]];
+    if (!id) return setQueued(list);
+    setImages(list);
+    await api(`/admin/products/${id}/images/order`, { method: 'PUT', body: { ids: list.map((x) => x.id) } });
+  };
+  const setKind = async (im, kind) => {
+    if (!id) return setQueued((q) => q.map((x) => (x === im ? { ...x, kind } : x)));
+    await api(`/admin/products/${id}/images/${im.id}`, { method: 'PATCH', body: { kind } }); load();
+  };
+  /* A cover set before galleries existed (not in the list) is still shown, first. */
+  const shown = id ? (p.cover_image && !images.some((im) => im.url === p.cover_image)
+    ? [{ id: 'cover', url: p.cover_image, kind: 'gallery', legacy: true }, ...images] : images) : queued;
   const addDownload = async (file) => {
     const { url } = await uploadFile(file);
     const title = prompt(t('file_title'), file.name.replace(/\.[^.]+$/, '')) || file.name;
@@ -85,8 +126,14 @@ export default function ProductForm() {
         <label className="wide">{t('f_desc')}<textarea rows={4} value={p.description} onChange={set('description')} dir="ltr" /></label>
         <label className="wide">{t('f_desc_ar')}<textarea rows={4} value={p.description_ar} onChange={set('description_ar')} dir="rtl" /></label>
         <div className="wide">
-          <span className="label">{t('main_image')}</span>
-          <FileInput value={p.cover_image} onChange={(url) => setP({ ...p, cover_image: url })} />
+          <span className="label">{t('images')}</span>
+          <ImageManager images={shown} cover={p.cover_image} busy={uploading}
+            onAdd={addImages}
+            onRemove={(im) => (im.legacy ? (setP({ ...p, cover_image: '' }), api(`/admin/products/${id}/cover`, { method: 'PUT', body: { url: null } }).then(load)) : removeImage(im))}
+            onCover={setCover}
+            onMove={(i, d) => { if (!shown[i].legacy && !shown[i + d].legacy) moveImage(id && shown[0].legacy ? i - 1 : i, d); }}
+            onKind={(im, k) => { if (!im.legacy) setKind(im, k); }} />
+          <p className="muted small">{t('cover_note')}</p>
         </div>
         <div className="wide form-actions">
           {err && <span className="error">{err}</span>}{saved && <span className="ok">{saved}</span>}
@@ -96,23 +143,6 @@ export default function ProductForm() {
 
       {id && (
         <>
-          <section className="card">
-            <header className="row"><h2>{t('gallery')}</h2>
-              <div className="row">
-                <label className="btn ghost">{t('add_photos')}<input type="file" accept="image/*" multiple hidden onChange={(e) => addImages([...e.target.files], 'gallery')} /></label>
-                <label className="btn ghost">{t('add_amb')}<input type="file" accept="image/*" multiple hidden onChange={(e) => addImages([...e.target.files], 'ambience')} /></label>
-              </div>
-            </header>
-            <div className="gallery">
-              {images.map((im) => (
-                <figure key={im.id}>
-                  <img src={fileUrl(im.url)} alt="" />
-                  <figcaption>{im.kind === 'ambience' ? t('add_amb').replace('+ ', '') : t('add_photos').replace('+ ', '')}<button className="link danger" onClick={async () => { await api(`/admin/products/${id}/images/${im.id}`, { method: 'DELETE' }); load(); }}>{t('remove')}</button></figcaption>
-                </figure>
-              ))}
-              {!images.length && <p className="muted">{t('no_photos')}</p>}
-            </div>
-          </section>
           <section className="card">
             <header className="row"><h2>{t('prod_downloads')}</h2>
               <label className="btn ghost">{t('add_file')}<input type="file" hidden onChange={(e) => e.target.files[0] && addDownload(e.target.files[0])} /></label>

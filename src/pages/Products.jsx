@@ -49,7 +49,8 @@ export default function Products() {
           <tbody>
             {list.map((r) => (
               <tr key={r.id}>
-                <td>{r.cover_image ? <img className="thumb" src={fileUrl(r.cover_image)} alt="" /> : <span className="thumb empty" />}</td>
+                <td><div className="thumb-cell">{r.cover_image ? <img className="thumb" src={fileUrl(r.cover_image)} alt="" /> : <span className="thumb empty" />}
+                  {Number(r.image_count) > 0 && <span className="img-count" title={t('n_images', { n: r.image_count })}>{r.image_count}</span>}</div></td>
                 <td><b>{r.code}</b></td><td>{r.model}</td><td>{r.size}</td><td>{r.color}</td><td>{r.finish}</td>
                 <td>{r.effect}</td><td>{r.factory}</td>
                 <td><input type="checkbox" checked={!!r.featured} onChange={(e) => toggle(r, 'featured', e.target.checked ? 1 : 0)} /></td>
