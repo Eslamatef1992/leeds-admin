@@ -1,40 +1,45 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { useUi } from '../i18n';
 
+// [key, label, long text?, has Arabic version?]
 const GROUPS = [
-  ['Home page', [['hero_title', 'Hero title'], ['hero_subtitle', 'Hero subtitle', true]]],
-  ['About', [['about_title', 'About title'], ['about_text', 'About text', true]]],
-  ['Contact', [['contact_phone', 'Phone'], ['contact_whatsapp', 'WhatsApp number (with country code, e.g. 96512345678)'],
-    ['contact_email', 'Email'], ['contact_address', 'Showroom address', true], ['opening_hours', 'Opening hours', true],
-    ['map_embed_url', 'Google Maps embed URL']]],
-  ['Social media (icons appear in the website footer; leave empty to hide)', [['instagram_url', 'Instagram URL'], ['facebook_url', 'Facebook URL'],
-    ['tiktok_url', 'TikTok URL'], ['snapchat_url', 'Snapchat URL'], ['x_url', 'X (Twitter) URL'], ['youtube_url', 'YouTube URL'], ['linkedin_url', 'LinkedIn URL']]],
+  ['g_home', [['hero_title', 'hero_title', false, true], ['hero_subtitle', 'hero_subtitle', true, true]]],
+  ['g_about', [['about_title', 'about_title', false, true], ['about_text', 'about_text', true, true]]],
+  ['g_contact', [['contact_phone', 'phone'], ['contact_whatsapp', 'whatsapp'], ['contact_email', 'email'],
+    ['contact_address', 'address', true, true], ['opening_hours', 'hours', true, true], ['map_embed_url', 'map']]],
+  ['g_social', [['instagram_url', 'Instagram'], ['facebook_url', 'Facebook'], ['tiktok_url', 'TikTok'], ['snapchat_url', 'Snapchat'],
+    ['x_url', 'X (Twitter)'], ['youtube_url', 'YouTube'], ['linkedin_url', 'LinkedIn']]],
 ];
 
 export default function Settings() {
+  const { t } = useUi();
   const [s, setS] = useState({});
   const [msg, setMsg] = useState('');
   useEffect(() => { api('/settings').then(setS); }, []);
   const save = async (e) => {
     e.preventDefault(); setMsg('');
-    try { await api('/admin/settings', { method: 'PUT', body: s }); setMsg('Saved'); } catch (x) { setMsg(x.message); }
+    try { await api('/admin/settings', { method: 'PUT', body: s }); setMsg(t('saved')); } catch (x) { setMsg(x.message); }
   };
+  const field = (k, label, long, dir) => (
+    <label key={k} className={long ? 'wide' : ''}>{label}
+      {long ? <textarea rows={3} dir={dir} value={s[k] || ''} onChange={(e) => setS({ ...s, [k]: e.target.value })} />
+        : <input dir={dir} value={s[k] || ''} onChange={(e) => setS({ ...s, [k]: e.target.value })} />}
+    </label>
+  );
   return (
     <>
-      <header className="page-head"><h1>Site settings</h1></header>
+      <header className="page-head"><h1>{t('settings')}</h1></header>
       <form onSubmit={save}>
         {GROUPS.map(([title, fields]) => (
           <section className="card form-grid" key={title}>
-            <h2 className="wide">{title}</h2>
-            {fields.map(([k, label, long]) => (
-              <label key={k} className={long ? 'wide' : ''}>{label}
-                {long ? <textarea rows={3} value={s[k] || ''} onChange={(e) => setS({ ...s, [k]: e.target.value })} />
-                  : <input value={s[k] || ''} onChange={(e) => setS({ ...s, [k]: e.target.value })} />}
-              </label>
-            ))}
+            <h2 className="wide">{t(title)}</h2>
+            {fields.flatMap(([k, label, long, ar]) => ar
+              ? [field(k, `${t(label)} (${t('english')})`, long, 'ltr'), field(`${k}_ar`, `${t(label)} (${t('arabic')})`, long, 'rtl')]
+              : [field(k, t(label), long, k.endsWith('_url') || k.startsWith('contact_') && k !== 'contact_address' ? 'ltr' : undefined)])}
           </section>
         ))}
-        <div className="form-actions">{msg && <span className="ok">{msg}</span>}<button className="btn">Save settings</button></div>
+        <div className="form-actions">{msg && <span className="ok">{msg}</span>}<button className="btn">{t('save_settings')}</button></div>
       </form>
     </>
   );

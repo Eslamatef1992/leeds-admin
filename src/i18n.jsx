@@ -1,0 +1,100 @@
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+
+const STR = {
+  en: {
+    dashboard: 'Dashboard', products: 'Products', downloads: 'Downloads', messages: 'Messages', settings: 'Site settings', admins: 'Admin users',
+    sign_out: 'Sign out', admin_panel: 'Admin panel', email: 'Email', password: 'Password', sign_in: 'Sign in', signing_in: 'Signing in…',
+    powered: 'Powered by', loading: 'Loading…', new_product: '+ New product', published: 'Published', featured_home: 'Featured on home',
+    unread: 'Unread messages', by_effect: 'Products by effect', search_products: 'Search code, model, colour, size, factory…',
+    all_effects: 'All effects', any_status: 'Any status', draft: 'Draft', code: 'Code', model: 'Model', size: 'Size', colour: 'Colour',
+    finish: 'Finish', effect: 'Effect', factory: 'Factory', featured: 'Featured', status: 'Status', edit: 'Edit', delete: 'Delete',
+    confirm_delete: 'Delete {x}? This cannot be undone.', back: '← Back', edit_x: 'Edit {x}',
+    f_code: 'Code *', f_model: 'Model / series *', f_size: 'Size (e.g. 60X120)', f_color: 'Colour', f_finish: 'Finish (MT = matt, PL = polished)',
+    f_body: 'Body type', f_cut: 'Cut (RECT = rectified)', f_effect: 'Effect (stone, wood…)', f_thickness: 'Thickness (mm)',
+    f_rough: 'Slip rating (R9, R10…)', f_faces: 'Number of faces', f_sort: 'Sort order', f_factory: 'Factory (internal only)',
+    f_ref: 'Reference code (internal only)', f_desc: 'Description (English)', f_desc_ar: 'Description (Arabic)',
+    main_image: 'Main image (also used as the 3D tile texture)', save: 'Save changes', saving: 'Saving…', create: 'Create product', saved: 'Saved',
+    gallery: 'Gallery and ambience photos', add_photos: '+ Product photos', add_amb: '+ Ambience photos', no_photos: 'No photos yet.', remove: 'Remove',
+    prod_downloads: 'Product downloads (data sheets, textures, CAD)', add_file: '+ Add file', no_files: 'No files yet.', file_title: 'Title for this file',
+    upload: 'Upload', uploading: 'Uploading…', upload_file: 'Upload file',
+    dl_intro: "Catalogues, technical sheets and certificates shown on the website's Downloads page.", title: 'Title (English)', title_ar: 'Title (Arabic)',
+    category: 'Category', linked_product: 'Linked product (optional)', none: 'None', file: 'File (PDF, ZIP…)', cover: 'Cover image',
+    cancel: 'Cancel', add_download: 'Add download', product: 'Product', open: 'Open', no_downloads: 'No downloads yet.', confirm_del: 'Delete this?',
+    cat_catalogue: 'Catalogue', cat_technical: 'Technical sheet', cat_certificate: 'Certificate', cat_installation: 'Installation', cat_other: 'Other',
+    no_messages: 'No messages yet. Enquiries from the website contact form appear here.', about: 'About {x}', enquiry: 'Enquiry',
+    g_home: 'Home page', hero_title: 'Hero title', hero_subtitle: 'Hero subtitle', g_about: 'About', about_title: 'About title', about_text: 'About text',
+    g_contact: 'Contact', phone: 'Phone', whatsapp: 'WhatsApp number (with country code, e.g. 96512345678)', address: 'Showroom address',
+    hours: 'Opening hours', map: 'Google Maps embed URL', g_social: 'Social media (icons appear in the website footer; leave empty to hide)',
+    save_settings: 'Save settings', english: 'English', arabic: 'Arabic',
+    name: 'Name', created: 'Created', add_admin: 'Add admin', pw8: 'Password (8+ characters)', change_pw: 'Change my password',
+    current_pw: 'Current password', new_pw: 'New password', pw_changed: 'Password changed', confirm_remove: 'Remove {x}?',
+    theme_light: 'Light mode', theme_dark: 'Dark mode', lang: 'العربية',
+  },
+  ar: {
+    dashboard: 'لوحة التحكم', products: 'المنتجات', downloads: 'التحميلات', messages: 'الرسائل', settings: 'إعدادات الموقع', admins: 'المشرفون',
+    sign_out: 'تسجيل الخروج', admin_panel: 'لوحة الإدارة', email: 'البريد الإلكتروني', password: 'كلمة المرور', sign_in: 'تسجيل الدخول', signing_in: 'جارٍ الدخول…',
+    powered: 'تطوير', loading: 'جارٍ التحميل…', new_product: '+ منتج جديد', published: 'منشور', featured_home: 'مميز في الرئيسية',
+    unread: 'رسائل غير مقروءة', by_effect: 'المنتجات حسب التأثير', search_products: 'ابحث بالرمز أو الموديل أو اللون أو المقاس أو المصنع…',
+    all_effects: 'كل التأثيرات', any_status: 'كل الحالات', draft: 'مسودة', code: 'الرمز', model: 'الموديل', size: 'المقاس', colour: 'اللون',
+    finish: 'التشطيب', effect: 'التأثير', factory: 'المصنع', featured: 'مميز', status: 'الحالة', edit: 'تعديل', delete: 'حذف',
+    confirm_delete: 'حذف {x}؟ لا يمكن التراجع عن ذلك.', back: '→ رجوع', edit_x: 'تعديل {x}',
+    f_code: 'الرمز *', f_model: 'الموديل / السلسلة *', f_size: 'المقاس (مثال 60X120)', f_color: 'اللون', f_finish: 'التشطيب (MT = مطفي، PL = لامع)',
+    f_body: 'نوع الجسم', f_cut: 'القص (RECT = ريكتفايد)', f_effect: 'التأثير (حجر، خشب…)', f_thickness: 'السماكة (مم)',
+    f_rough: 'مقاومة الانزلاق (R9، R10…)', f_faces: 'عدد الأوجه', f_sort: 'ترتيب العرض', f_factory: 'المصنع (داخلي فقط)',
+    f_ref: 'الرمز المرجعي (داخلي فقط)', f_desc: 'الوصف (إنجليزي)', f_desc_ar: 'الوصف (عربي)',
+    main_image: 'الصورة الرئيسية (تُستخدم أيضاً كخامة البلاطة ثلاثية الأبعاد)', save: 'حفظ التغييرات', saving: 'جارٍ الحفظ…', create: 'إنشاء المنتج', saved: 'تم الحفظ',
+    gallery: 'صور المنتج وصور الأجواء', add_photos: '+ صور المنتج', add_amb: '+ صور الأجواء', no_photos: 'لا توجد صور بعد.', remove: 'إزالة',
+    prod_downloads: 'ملفات المنتج (مواصفات، خامات، CAD)', add_file: '+ إضافة ملف', no_files: 'لا توجد ملفات بعد.', file_title: 'عنوان هذا الملف',
+    upload: 'رفع', uploading: 'جارٍ الرفع…', upload_file: 'رفع ملف',
+    dl_intro: 'الكتالوجات والمواصفات الفنية والشهادات المعروضة في صفحة التحميلات بالموقع.', title: 'العنوان (إنجليزي)', title_ar: 'العنوان (عربي)',
+    category: 'التصنيف', linked_product: 'منتج مرتبط (اختياري)', none: 'لا يوجد', file: 'الملف (PDF، ZIP…)', cover: 'صورة الغلاف',
+    cancel: 'إلغاء', add_download: 'إضافة ملف', product: 'المنتج', open: 'فتح', no_downloads: 'لا توجد ملفات بعد.', confirm_del: 'حذف هذا العنصر؟',
+    cat_catalogue: 'كتالوج', cat_technical: 'مواصفات فنية', cat_certificate: 'شهادة', cat_installation: 'تركيب', cat_other: 'أخرى',
+    no_messages: 'لا توجد رسائل بعد. تظهر هنا استفسارات نموذج التواصل في الموقع.', about: 'بخصوص {x}', enquiry: 'استفسار',
+    g_home: 'الصفحة الرئيسية', hero_title: 'العنوان الرئيسي', hero_subtitle: 'العنوان الفرعي', g_about: 'من نحن', about_title: 'عنوان من نحن', about_text: 'نص من نحن',
+    g_contact: 'التواصل', phone: 'الهاتف', whatsapp: 'رقم واتساب (مع رمز الدولة، مثال 96512345678)', address: 'عنوان صالة العرض',
+    hours: 'ساعات العمل', map: 'رابط خريطة جوجل (Embed)', g_social: 'وسائل التواصل (تظهر الأيقونات أسفل الموقع؛ اتركها فارغة لإخفائها)',
+    save_settings: 'حفظ الإعدادات', english: 'إنجليزي', arabic: 'عربي',
+    name: 'الاسم', created: 'تاريخ الإنشاء', add_admin: 'إضافة مشرف', pw8: 'كلمة المرور (8 أحرف أو أكثر)', change_pw: 'تغيير كلمة المرور',
+    current_pw: 'كلمة المرور الحالية', new_pw: 'كلمة المرور الجديدة', pw_changed: 'تم تغيير كلمة المرور', confirm_remove: 'إزالة {x}؟',
+    theme_light: 'الوضع الفاتح', theme_dark: 'الوضع الداكن', lang: 'English',
+  },
+};
+
+const Ctx = createContext(null);
+
+export function UiProvider({ children }) {
+  const [lang, setLang] = useState(() => localStorage.getItem('leeds_admin_lang') || 'en');
+  const [theme, setTheme] = useState(() => localStorage.getItem('leeds_admin_theme') || 'light');
+  useEffect(() => {
+    localStorage.setItem('leeds_admin_lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
+  useEffect(() => {
+    localStorage.setItem('leeds_admin_theme', theme);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+  const value = useMemo(() => ({
+    lang, setLang, theme, setTheme, isAr: lang === 'ar',
+    t: (k, vars) => {
+      let s = STR[lang][k] ?? STR.en[k] ?? k;
+      if (vars) for (const [a, b] of Object.entries(vars)) s = s.replace(`{${a}}`, b);
+      return s;
+    },
+  }), [lang, theme]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+export const useUi = () => useContext(Ctx);
+
+export function UiToggles({ compact }) {
+  const { t, lang, setLang, theme, setTheme } = useUi();
+  return (
+    <div className={`ui-toggles ${compact ? 'compact' : ''}`}>
+      <button type="button" className="ghost" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}>{t('lang')}</button>
+      <button type="button" className="ghost" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} title={theme === 'light' ? t('theme_dark') : t('theme_light')}>
+        {theme === 'light' ? '☾' : '☀'}
+      </button>
+    </div>
+  );
+}
