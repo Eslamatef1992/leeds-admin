@@ -65,7 +65,7 @@ export default function ContactPage() {
           {detail('showroom', t('address'), pair('contact_address', t('c_value'), true))}
           {detail('hours', t('hours'), pair('opening_hours', t('c_value'), true))}
           <label>{t('map')}{input('map_embed_url', 'ltr', true)}</label>
-          {s.map_embed_url && (s.map_embed
+          {(s.map_embed_url || s.contact_address) && (s.map_embed
             ? <div><span className="label">{t('map_preview')}</span><iframe className="map-preview" title="Map" src={s.map_embed} loading="lazy" /></div>
             : <p className="muted small">{t('map_none')}</p>)}
         </div>
