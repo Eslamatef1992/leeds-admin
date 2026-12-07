@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, setToken } from '../api';
+import { clearMe } from '../me';
 import { useUi, UiToggles } from '../i18n';
 
 export default function Login() {
@@ -13,7 +14,7 @@ export default function Login() {
     e.preventDefault(); setBusy(true); setErr('');
     try {
       const { token } = await api('/auth/login', { method: 'POST', body: form });
-      setToken(token); nav('/');
+      setToken(token); clearMe(); nav('/');
     } catch (x) { setErr(x.message); }
     setBusy(false);
   };

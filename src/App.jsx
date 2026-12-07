@@ -9,6 +9,7 @@ import Downloads from './pages/Downloads';
 import Messages from './pages/Messages';
 import Settings from './pages/Settings';
 import Admins from './pages/Admins';
+import Lists from './pages/Lists';
 
 function Private({ children }) {
   return getToken() ? children : <Navigate to="/login" replace />;
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="downloads" element={<Downloads />} />
         <Route path="messages" element={<Messages />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="lists" element={<Lists />} />
         <Route path="admins" element={<Admins />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

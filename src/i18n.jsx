@@ -2,6 +2,15 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const STR = {
   en: {
+    lists: 'Dropdown lists', search: 'Search…', add: 'Add',
+    lists_intro: 'Manage the options used in product dropdowns and in the website filters. Values appear on the website once a product uses them.',
+    l_size: 'Sizes', l_family: 'Colour families', l_color: 'Colours (shades)', l_thickness: 'Thickness', l_model: 'Series', l_body: 'Body type',
+    l_effect: 'Effect', l_finish: 'Finish', l_cut: 'Edge', l_rough: 'Slip rating', l_faces: 'Faces',
+    a_value: 'Value (code)', a_en: 'English name', a_ar: 'Arabic name', a_family: 'Family', a_hex: 'Swatch', a_order: 'Order', a_used: 'Products',
+    no_values: 'No values yet.', value_note: 'Renaming a value also updates every product that uses it. A value in use cannot be removed.',
+    rename_confirm: 'This value is used by {n} product(s). Rename it on all of them?', super_only: 'Only a super admin can manage dropdown lists.',
+    role: 'Role', role_super: 'Super admin', role_editor: 'Editor', role_note: 'Super admins can also manage dropdown lists and admin users.',
+    manage_lists: 'Manage lists', choose: '— Choose —', not_in_list: '(not in list)',
     dashboard: 'Dashboard', products: 'Products', downloads: 'Downloads', messages: 'Messages', settings: 'Site settings', admins: 'Admin users',
     sign_out: 'Sign out', admin_panel: 'Admin panel', email: 'Email', password: 'Password', sign_in: 'Sign in', signing_in: 'Signing in…',
     powered: 'Powered by', loading: 'Loading…', new_product: '+ New product', published: 'Published', featured_home: 'Featured on home',
@@ -35,6 +44,15 @@ const STR = {
     theme_light: 'Light mode', theme_dark: 'Dark mode', lang: 'العربية',
   },
   ar: {
+    lists: 'القوائم المنسدلة', search: 'بحث…', add: 'إضافة',
+    lists_intro: 'أدر الخيارات المستخدمة في قوائم المنتجات وفلاتر الموقع. تظهر القيم في الموقع عند استخدامها في منتج.',
+    l_size: 'المقاسات', l_family: 'عائلات الألوان', l_color: 'الألوان (الدرجات)', l_thickness: 'السماكة', l_model: 'السلاسل', l_body: 'نوع الجسم',
+    l_effect: 'التأثير', l_finish: 'التشطيب', l_cut: 'الحافة', l_rough: 'مقاومة الانزلاق', l_faces: 'عدد الأوجه',
+    a_value: 'القيمة (الرمز)', a_en: 'الاسم بالإنجليزية', a_ar: 'الاسم بالعربية', a_family: 'العائلة', a_hex: 'اللون', a_order: 'الترتيب', a_used: 'المنتجات',
+    no_values: 'لا توجد قيم بعد.', value_note: 'تغيير القيمة يحدّث كل المنتجات التي تستخدمها. لا يمكن حذف قيمة مستخدمة.',
+    rename_confirm: 'هذه القيمة مستخدمة في {n} منتج. هل تريد تغييرها في جميعها؟', super_only: 'إدارة القوائم متاحة للمشرف العام فقط.',
+    role: 'الصلاحية', role_super: 'مشرف عام', role_editor: 'محرر', role_note: 'المشرف العام يستطيع أيضاً إدارة القوائم والمشرفين.',
+    manage_lists: 'إدارة القوائم', choose: '— اختر —', not_in_list: '(غير موجود في القائمة)',
     dashboard: 'لوحة التحكم', products: 'المنتجات', downloads: 'التحميلات', messages: 'الرسائل', settings: 'إعدادات الموقع', admins: 'المشرفون',
     sign_out: 'تسجيل الخروج', admin_panel: 'لوحة الإدارة', email: 'البريد الإلكتروني', password: 'كلمة المرور', sign_in: 'تسجيل الدخول', signing_in: 'جارٍ الدخول…',
     powered: 'تطوير', loading: 'جارٍ التحميل…', new_product: '+ منتج جديد', published: 'منشور', featured_home: 'مميز في الرئيسية',

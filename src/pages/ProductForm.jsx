@@ -2,7 +2,26 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useUi } from '../i18n';
 import { api, fileUrl, uploadFile } from '../api';
+import { Link } from 'react-router-dom';
 import ImageManager from '../components/ImageManager';
+import { useMe } from '../me';
+
+const LISTED = ['model', 'size', 'color', 'finish', 'body_type', 'cut', 'effect', 'thickness', 'roughness', 'faces'];
+const optLabel = (o) => (o.label_en && o.label_en !== o.value ? `${o.value} · ${o.label_en}` : o.value);
+
+/** A dropdown fed by a managed list; keeps a value that is not (or no longer) in the list. */
+function ListSelect({ value, options, onChange, required, t, groups }) {
+  const known = options.some((o) => o.value === value);
+  return (
+    <select value={value || ''} onChange={(e) => onChange(e.target.value)} required={required}>
+      <option value="">{t('choose')}</option>
+      {value && !known && <option value={value}>{value} {t('not_in_list')}</option>}
+      {groups ? groups.map(([g, items]) => (
+        <optgroup key={g} label={g}>{items.map((o) => <option key={o.value} value={o.value}>{optLabel(o)}</option>)}</optgroup>
+      )) : options.map((o) => <option key={o.value} value={o.value}>{optLabel(o)}</option>)}
+    </select>
+  );
+}
 
 const EMPTY = { code: '', model: '', size: '', color: '', color_family: '', finish: 'MT', body_type: 'PORCELAIN', cut: 'RECT', effect: '',
   thickness: '', roughness: '', faces: '', factory: '', reference_code: '', description: '', description_ar: '', cover_image: '',
@@ -27,6 +46,18 @@ export default function ProductForm() {
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [queued, setQueued] = useState([]); // images picked before a new product is saved
+  const [lists, setLists] = useState({});
+  const me = useMe();
+  useEffect(() => {
+    api('/admin/attributes').then((rows) => setLists(rows.reduce((m, r) => ({ ...m, [r.type]: [...(m[r.type] || []), r] }), {}))).catch(() => {});
+  }, []);
+  const colourGroups = (lists.color_family || []).map((f) => [f.label_en || f.value, (lists.color || []).filter((c) => c.parent === f.value)])
+    .concat([['—', (lists.color || []).filter((c) => !c.parent || !(lists.color_family || []).some((f) => f.value === c.parent))]])
+    .filter(([, items]) => items.length);
+  const pickColour = (v) => {
+    const c = (lists.color || []).find((x) => x.value === v);
+    setP({ ...p, color: v, color_family: c?.parent || p.color_family });
+  };
 
   const load = () => api(`/admin/products/${id}`).then((d) => {
     const { images: im, downloads: dl, ...rest } = d;
@@ -105,16 +136,26 @@ export default function ProductForm() {
     <>
       <header className="page-head">
         <h1>{id ? t('edit_x', { x: `${p.code} ${p.model}` }) : t('new_product').replace('+ ', '')}</h1>
-        <button className="btn ghost" onClick={() => nav('/products')}>{t('back')}</button>
+        <div className="row">
+          {me?.role === 'super' && <Link className="btn ghost" to="/lists">{t('manage_lists')}</Link>}
+          <button className="btn ghost" onClick={() => nav('/products')}>{t('back')}</button>
+        </div>
       </header>
       <form className="card form-grid" onSubmit={save}>
         {FIELDS.map(([k, label]) => (
-          <label key={k}>{t(label)}<input value={p[k]} onChange={set(k)} required={k === 'code' || k === 'model'} /></label>
+          <label key={k}>{t(label)}
+            {LISTED.includes(k)
+              ? <ListSelect value={p[k]} options={lists[k] || []} t={t} required={k === 'model'}
+                  groups={k === 'color' ? colourGroups : null}
+                  onChange={(v) => (k === 'color' ? pickColour(v) : setP({ ...p, [k]: v }))} />
+              : <input value={p[k]} onChange={set(k)} required={k === 'code'} />}
+          </label>
         ))}
         <label>{t('f_family')}
           <select value={p.color_family || ''} onChange={set('color_family')}>
             <option value="">{t('auto')}</option>
-            {['BEIGE', 'WHITE', 'GREY', 'BROWN', 'BLACK', 'BLUE', 'GREEN'].map((f) => <option key={f} value={f}>{f}</option>)}
+            {p.color_family && !(lists.color_family || []).some((f) => f.value === p.color_family) && <option value={p.color_family}>{p.color_family}</option>}
+            {(lists.color_family || []).map((f) => <option key={f.value} value={f.value}>{optLabel(f)}</option>)}
           </select>
         </label>
         <label>{t('f_factory')}<input value={p.factory} onChange={set('factory')} /></label>

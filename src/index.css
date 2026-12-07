@@ -133,3 +133,27 @@ input, select, textarea { color: var(--text); }
 .img-count { display: inline-block; margin-inline-start: 6px; font-size: 11px; color: var(--muted); }
 .thumb-cell { position: relative; width: 40px; }
 .thumb-cell .img-count { position: absolute; bottom: -4px; inset-inline-end: -8px; margin: 0; background: var(--text); color: var(--panel); border-radius: 999px; font-size: 10px; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 4px; }
+
+/* Dropdown lists */
+.intro { margin: -8px 0 18px; }
+.lists { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+.list-tabs { display: grid; gap: 2px; padding: 8px; }
+.list-tabs button { display: flex; justify-content: space-between; align-items: center; background: none; border: 0; padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--text); font: inherit; text-align: start; }
+.list-tabs button:hover { background: var(--panel2); }
+.list-tabs button.on { background: var(--accent); color: #fff; }
+.list-tabs small { opacity: .7; font-size: 11px; }
+.list-body { display: grid; gap: 14px; min-width: 0; }
+.small-search { max-width: 220px; padding: 8px 12px; }
+.add-attr { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: var(--panel2); border-radius: 10px; }
+.add-attr input:not([type=color]), .add-attr select { flex: 1 1 140px; min-width: 0; }
+.attr-table input:not([type=color]), .attr-table select { width: 100%; min-width: 72px; padding: 7px 9px; font-size: 13px; }
+.attr-table input.num { width: 70px; min-width: 0; }
+.attr-table tr.dirty td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.swatch-input { width: 42px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.row-actions { white-space: nowrap; }
+.row-actions > * + * { margin-inline-start: 8px; }
+.btn.small { padding: 6px 12px; font-size: 12px; }
+.btn:disabled { opacity: .4; cursor: default; }
+.select-row { display: flex; gap: 6px; align-items: center; }
+.select-row select { flex: 1; }
+@media (max-width: 900px) { .lists { grid-template-columns: 1fr; } .list-tabs { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
