@@ -25,7 +25,8 @@ function ListSelect({ value, options, onChange, required, t, groups }) {
 
 const EMPTY = { code: '', model: '', size: '', color: '', color_family: '', finish: 'MT', body_type: 'PORCELAIN', cut: 'RECT', effect: '',
   thickness: '', roughness: '', faces: '', factory: '', reference_code: '', description: '', description_ar: '', cover_image: '',
-  featured: 0, status: 'published', sort_order: 0 };
+  featured: 0, status: 'published', sort_order: 0,
+  pack_unit: 'M2', box_pieces: '', box_m2: '', box_weight: '', pallet_boxes: '', pallet_weight: '' };
 
 const FIELDS = [
   ['code', 'f_code'], ['model', 'f_model'], ['size', 'f_size'], ['color', 'f_color'],
@@ -61,12 +62,16 @@ export default function ProductForm() {
 
   const load = () => api(`/admin/products/${id}`).then((d) => {
     const { images: im, downloads: dl, ...rest } = d;
-    setP({ ...EMPTY, ...Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, v ?? ''])) });
+    setP({ ...EMPTY, ...Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, v == null ? '' : ['box_m2', 'box_weight', 'pallet_weight'].includes(k) ? String(Number(v)) : v])) });
     setImages(im); setDownloads(dl);
   }).catch((e) => setErr(e.message));
   useEffect(() => { if (id) load(); }, [id]);
 
   const set = (k) => (e) => setP({ ...p, [k]: e.target.value });
+  // Suggestions shown as placeholders: m² per box from size × pieces, pallet weight from boxes × box weight
+  const [sa, sb] = String(p.size || '').toUpperCase().split('X').map(Number);
+  const boxM2Hint = sa && sb && Number(p.box_pieces) ? `≈ ${((sa * sb) / 10000 * Number(p.box_pieces)).toFixed(2)}` : '';
+  const palletKgHint = Number(p.box_weight) && Number(p.pallet_boxes) ? `≈ ${(Number(p.box_weight) * Number(p.pallet_boxes)).toFixed(0)}` : '';
 
   const save = async (e) => {
     e.preventDefault(); setBusy(true); setErr(''); setSaved('');
@@ -166,6 +171,20 @@ export default function ProductForm() {
         <label className="check"><input type="checkbox" checked={!!Number(p.featured)} onChange={(e) => setP({ ...p, featured: e.target.checked ? 1 : 0 })} /> {t('featured_home')}</label>
         <label className="wide">{t('f_desc')}<textarea rows={4} value={p.description} onChange={set('description')} dir="ltr" /></label>
         <label className="wide">{t('f_desc_ar')}<textarea rows={4} value={p.description_ar} onChange={set('description_ar')} dir="rtl" /></label>
+        <fieldset className="wide pack">
+          <legend>{t('packaging')}</legend>
+          <label>{t('pk_unit')}
+            <select value={p.pack_unit || ''} onChange={set('pack_unit')}>
+              <option value="">—</option>
+              {['M2', 'PCS', 'LM', 'SET'].map((u) => <option key={u} value={u}>{t(`unit_${u}`)}</option>)}
+            </select>
+          </label>
+          <label>{t('pk_pieces')}<input type="number" min="0" step="1" value={p.box_pieces} onChange={set('box_pieces')} /></label>
+          <label>{t('pk_m2')}<input type="number" min="0" step="0.001" value={p.box_m2} onChange={set('box_m2')} placeholder={boxM2Hint} /></label>
+          <label>{t('pk_box_kg')}<input type="number" min="0" step="0.01" value={p.box_weight} onChange={set('box_weight')} /></label>
+          <label>{t('pk_pallet_boxes')}<input type="number" min="0" step="1" value={p.pallet_boxes} onChange={set('pallet_boxes')} /></label>
+          <label>{t('pk_pallet_kg')}<input type="number" min="0" step="0.01" value={p.pallet_weight} onChange={set('pallet_weight')} placeholder={palletKgHint} /></label>
+        </fieldset>
         <div className="wide">
           <span className="label">{t('images')}</span>
           <ImageManager images={shown} cover={p.cover_image} busy={uploading}
