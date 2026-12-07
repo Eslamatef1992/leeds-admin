@@ -4,7 +4,7 @@ import { useUi } from '../i18n';
 import { api, fileUrl, uploadFile } from '../api';
 import FileInput from '../components/FileInput';
 
-const EMPTY = { code: '', model: '', size: '', color: '', finish: 'MT', body_type: 'PORCELAIN', cut: 'RECT', effect: '',
+const EMPTY = { code: '', model: '', size: '', color: '', color_family: '', finish: 'MT', body_type: 'PORCELAIN', cut: 'RECT', effect: '',
   thickness: '', roughness: '', faces: '', factory: '', reference_code: '', description: '', description_ar: '', cover_image: '',
   featured: 0, status: 'published', sort_order: 0 };
 
@@ -70,6 +70,12 @@ export default function ProductForm() {
         {FIELDS.map(([k, label]) => (
           <label key={k}>{t(label)}<input value={p[k]} onChange={set(k)} required={k === 'code' || k === 'model'} /></label>
         ))}
+        <label>{t('f_family')}
+          <select value={p.color_family || ''} onChange={set('color_family')}>
+            <option value="">{t('auto')}</option>
+            {['BEIGE', 'WHITE', 'GREY', 'BROWN', 'BLACK', 'BLUE', 'GREEN'].map((f) => <option key={f} value={f}>{f}</option>)}
+          </select>
+        </label>
         <label>{t('f_factory')}<input value={p.factory} onChange={set('factory')} /></label>
         <label>{t('f_ref')}<input value={p.reference_code} onChange={set('reference_code')} /></label>
         <label>{t('status')}
