@@ -4,6 +4,7 @@ const STR = {
   en: {
     packaging: 'Packaging', pk_unit: 'Sales unit', pk_pieces: 'Pieces per box', pk_m2: 'm² per box', pk_box_kg: 'Box weight (kg)',
     pk_pallet_boxes: 'Boxes per pallet', pk_pallet_kg: 'Pallet weight (kg)', unit_M2: 'm² (square metre)', unit_PCS: 'Piece', unit_LM: 'Linear metre', unit_SET: 'Set',
+    map_preview: 'Map preview (after saving)', map_none: 'Could not read a location from this link. Visitors will still get a Get directions button.',
     contact_page: 'Contact page', c_title: 'Heading', c_lead: 'Intro text', c_details: 'Contact details', c_label: 'Label', c_value: 'Value',
     c_details_note: 'Each item shows on the website with its label. Leave a value empty to hide that item.', super_only_contact: 'Only a super admin can edit the Contact page.',
     about_page: 'About page', about_intro: 'Heading and introduction', about_eyebrow: 'Small label above title', about_cards: 'Numbered cards',
@@ -44,7 +45,7 @@ const STR = {
     no_messages: 'No messages yet. Enquiries from the website contact form appear here.', about: 'About {x}', enquiry: 'Enquiry',
     g_home: 'Home page', hero_title: 'Hero title', hero_subtitle: 'Hero subtitle', g_about: 'About', about_title: 'About title', about_text: 'About text',
     g_contact: 'Contact', phone: 'Phone', whatsapp: 'WhatsApp number (with country code, e.g. 96512345678)', address: 'Showroom address',
-    hours: 'Opening hours', map: 'Google Maps embed URL', g_social: 'Social media (icons appear in the website footer; leave empty to hide)',
+    hours: 'Opening hours', map: 'Google Maps link (paste the Share link, the page address, or the Embed code)', g_social: 'Social media (icons appear in the website footer; leave empty to hide)',
     save_settings: 'Save settings', english: 'English', arabic: 'Arabic',
     name: 'Name', created: 'Created', add_admin: 'Add admin', pw8: 'Password (8+ characters)', change_pw: 'Change my password',
     current_pw: 'Current password', new_pw: 'New password', pw_changed: 'Password changed', confirm_remove: 'Remove {x}?',
@@ -53,6 +54,7 @@ const STR = {
   ar: {
     packaging: 'التعبئة والتغليف', pk_unit: 'وحدة البيع', pk_pieces: 'عدد القطع في الكرتونة', pk_m2: 'م² في الكرتونة', pk_box_kg: 'وزن الكرتونة (كغ)',
     pk_pallet_boxes: 'عدد الكراتين في الطبلية', pk_pallet_kg: 'وزن الطبلية (كغ)', unit_M2: 'م² (متر مربع)', unit_PCS: 'قطعة', unit_LM: 'متر طولي', unit_SET: 'طقم',
+    map_preview: 'معاينة الخريطة (بعد الحفظ)', map_none: 'تعذّر قراءة الموقع من هذا الرابط. سيظهر للزوار زر الاتجاهات فقط.',
     contact_page: 'صفحة تواصل معنا', c_title: 'العنوان', c_lead: 'نص المقدمة', c_details: 'بيانات التواصل', c_label: 'التسمية', c_value: 'القيمة',
     c_details_note: 'يظهر كل عنصر في الموقع مع تسميته. اترك القيمة فارغة لإخفاء العنصر.', super_only_contact: 'تعديل صفحة تواصل معنا متاح للمشرف العام فقط.',
     about_page: 'صفحة من نحن', about_intro: 'العنوان والمقدمة', about_eyebrow: 'النص الصغير فوق العنوان', about_cards: 'البطاقات المرقمة',
@@ -93,7 +95,7 @@ const STR = {
     no_messages: 'لا توجد رسائل بعد. تظهر هنا استفسارات نموذج التواصل في الموقع.', about: 'بخصوص {x}', enquiry: 'استفسار',
     g_home: 'الصفحة الرئيسية', hero_title: 'العنوان الرئيسي', hero_subtitle: 'العنوان الفرعي', g_about: 'من نحن', about_title: 'عنوان من نحن', about_text: 'نص من نحن',
     g_contact: 'التواصل', phone: 'الهاتف', whatsapp: 'رقم واتساب (مع رمز الدولة، مثال 96512345678)', address: 'عنوان صالة العرض',
-    hours: 'ساعات العمل', map: 'رابط خريطة جوجل (Embed)', g_social: 'وسائل التواصل (تظهر الأيقونات أسفل الموقع؛ اتركها فارغة لإخفائها)',
+    hours: 'ساعات العمل', map: 'رابط خرائط جوجل (الصق رابط المشاركة أو عنوان الصفحة أو كود التضمين)', g_social: 'وسائل التواصل (تظهر الأيقونات أسفل الموقع؛ اتركها فارغة لإخفائها)',
     save_settings: 'حفظ الإعدادات', english: 'إنجليزي', arabic: 'عربي',
     name: 'الاسم', created: 'تاريخ الإنشاء', add_admin: 'إضافة مشرف', pw8: 'كلمة المرور (8 أحرف أو أكثر)', change_pw: 'تغيير كلمة المرور',
     current_pw: 'كلمة المرور الحالية', new_pw: 'كلمة المرور الجديدة', pw_changed: 'تم تغيير كلمة المرور', confirm_remove: 'إزالة {x}؟',

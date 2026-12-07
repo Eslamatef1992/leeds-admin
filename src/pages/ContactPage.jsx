@@ -24,7 +24,7 @@ export default function ContactPage() {
     const body = {};
     for (const k of KEYS) { body[k] = s[k] ?? ''; body[`${k}_ar`] = s[`${k}_ar`] ?? ''; }
     for (const k of SINGLE) body[k] = s[k] ?? '';
-    try { await api('/admin/settings', { method: 'PUT', body }); setMsg(t('saved')); } catch (x) { setMsg(x.message); }
+    try { await api('/admin/settings', { method: 'PUT', body }); setS(await api('/settings')); setMsg(t('saved')); } catch (x) { setMsg(x.message); }
     setBusy(false);
   };
   const input = (k, dir, long) => (long
@@ -64,7 +64,10 @@ export default function ContactPage() {
           {detail('email', t('email'), <label>{t('c_value')}{input('contact_email', 'ltr')}</label>)}
           {detail('showroom', t('address'), pair('contact_address', t('c_value'), true))}
           {detail('hours', t('hours'), pair('opening_hours', t('c_value'), true))}
-          <label>{t('map')}{input('map_embed_url', 'ltr')}</label>
+          <label>{t('map')}{input('map_embed_url', 'ltr', true)}</label>
+          {s.map_embed_url && (s.map_embed
+            ? <div><span className="label">{t('map_preview')}</span><iframe className="map-preview" title="Map" src={s.map_embed} loading="lazy" /></div>
+            : <p className="muted small">{t('map_none')}</p>)}
         </div>
       </section>
       <div className="form-actions end"><button className="btn" disabled={busy}>{busy ? t('saving') : t('save')}</button></div>
