@@ -10,6 +10,7 @@ import Messages from './pages/Messages';
 import Settings from './pages/Settings';
 import Admins from './pages/Admins';
 import Lists from './pages/Lists';
+import AboutPage from './pages/AboutPage';
 
 function Private({ children }) {
   return getToken() ? children : <Navigate to="/login" replace />;
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="messages" element={<Messages />} />
         <Route path="settings" element={<Settings />} />
         <Route path="lists" element={<Lists />} />
+        <Route path="about-page" element={<AboutPage />} />
         <Route path="admins" element={<Admins />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

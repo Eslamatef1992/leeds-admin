@@ -4,6 +4,9 @@ const STR = {
   en: {
     packaging: 'Packaging', pk_unit: 'Sales unit', pk_pieces: 'Pieces per box', pk_m2: 'm² per box', pk_box_kg: 'Box weight (kg)',
     pk_pallet_boxes: 'Boxes per pallet', pk_pallet_kg: 'Pallet weight (kg)', unit_M2: 'm² (square metre)', unit_PCS: 'Piece', unit_LM: 'Linear metre', unit_SET: 'Set',
+    about_page: 'About page', about_intro: 'Heading and introduction', about_eyebrow: 'Small label above title', about_cards: 'Numbered cards',
+    add_card: '+ Add card', card_title: 'Card title', card_text: 'Card text', no_cards: 'No cards. Add one above.',
+    super_only_about: 'Only a super admin can edit the About page.',
     lists: 'Dropdown lists', search: 'Search…', add: 'Add',
     lists_intro: 'Manage the options used in product dropdowns and in the website filters. Values appear on the website once a product uses them.',
     l_size: 'Sizes', l_family: 'Colour families', l_color: 'Colours (shades)', l_thickness: 'Thickness', l_model: 'Series', l_body: 'Body type',
@@ -48,6 +51,9 @@ const STR = {
   ar: {
     packaging: 'التعبئة والتغليف', pk_unit: 'وحدة البيع', pk_pieces: 'عدد القطع في الكرتونة', pk_m2: 'م² في الكرتونة', pk_box_kg: 'وزن الكرتونة (كغ)',
     pk_pallet_boxes: 'عدد الكراتين في الطبلية', pk_pallet_kg: 'وزن الطبلية (كغ)', unit_M2: 'م² (متر مربع)', unit_PCS: 'قطعة', unit_LM: 'متر طولي', unit_SET: 'طقم',
+    about_page: 'صفحة من نحن', about_intro: 'العنوان والمقدمة', about_eyebrow: 'النص الصغير فوق العنوان', about_cards: 'البطاقات المرقمة',
+    add_card: '+ إضافة بطاقة', card_title: 'عنوان البطاقة', card_text: 'نص البطاقة', no_cards: 'لا توجد بطاقات. أضف بطاقة من الأعلى.',
+    super_only_about: 'تعديل صفحة من نحن متاح للمشرف العام فقط.',
     lists: 'القوائم المنسدلة', search: 'بحث…', add: 'إضافة',
     lists_intro: 'أدر الخيارات المستخدمة في قوائم المنتجات وفلاتر الموقع. تظهر القيم في الموقع عند استخدامها في منتج.',
     l_size: 'المقاسات', l_family: 'عائلات الألوان', l_color: 'الألوان (الدرجات)', l_thickness: 'السماكة', l_model: 'السلاسل', l_body: 'نوع الجسم',
