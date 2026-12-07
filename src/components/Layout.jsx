@@ -9,6 +9,7 @@ const links = [
   ['/downloads', 'downloads', '⇩'],
   ['/messages', 'messages', '✉'],
   ['/lists', 'lists', '☰', true],
+  ['/banner', 'banner_page', '▭', true],
   ['/about-page', 'about_page', '❖', true],
   ['/contact-page', 'contact_page', '☏', true],
   ['/settings', 'settings', '⚙'],

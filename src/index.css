@@ -170,3 +170,20 @@ fieldset.pack legend { padding: 0 6px; font-weight: 600; font-size: 13px; }
 @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
 .about-card-head b.small-b { font-size: 15px; color: var(--text); }
 .map-preview { width: 100%; height: 260px; border: 0; border-radius: 10px; display: block; margin-top: 6px; }
+
+/* Home banner */
+.mode-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 16px; }
+.mode-opt { border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; display: grid; gap: 4px; background: var(--panel2); }
+.mode-opt.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel2)); }
+.mode-opt input { display: none; }
+.mode-opt small { color: var(--muted); }
+.banner-fields { margin-bottom: 10px; }
+.overlay-range { display: grid; gap: 6px; max-width: 360px; margin: 6px 0 14px; }
+.banner-preview { position: relative; aspect-ratio: 16/6; border-radius: 12px; overflow: hidden; background: #0b0b0c center/cover no-repeat; }
+.banner-preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banner-preview .shade { position: absolute; inset: 0; }
+.banner-preview .txt { position: absolute; left: 24px; bottom: 22px; color: #fff; display: grid; gap: 4px; }
+[dir=rtl] .banner-preview .txt { left: auto; right: 24px; }
+.banner-preview .txt b { font-size: 26px; font-weight: 400; font-family: Georgia, serif; }
+.banner-preview .txt small { opacity: .7; }
+@media (max-width: 800px) { .mode-pick { grid-template-columns: 1fr; } }
