@@ -15,7 +15,10 @@ export default function Settings() {
   useEffect(() => { api('/settings').then(setS); }, []);
   const save = async (e) => {
     e.preventDefault(); setMsg('');
-    try { await api('/admin/settings', { method: 'PUT', body: s }); setMsg(t('saved')); } catch (x) { setMsg(x.message); }
+    // Send only the fields on this page, so other pages' settings (map link, About, banner…) are never overwritten with old values
+    const keys = GROUPS.flatMap(([, fields]) => fields.flatMap(([k, , , ar]) => (ar ? [k, `${k}_ar`] : [k])));
+    const body = Object.fromEntries(keys.map((k) => [k, s[k] ?? '']));
+    try { await api('/admin/settings', { method: 'PUT', body }); setMsg(t('saved')); } catch (x) { setMsg(x.message); }
   };
   const field = (k, label, long, dir) => (
     <label key={k} className={long ? 'wide' : ''}>{label}
