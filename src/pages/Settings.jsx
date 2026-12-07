@@ -7,7 +7,8 @@ const GROUPS = [
   ['Contact', [['contact_phone', 'Phone'], ['contact_whatsapp', 'WhatsApp number (with country code, e.g. 96512345678)'],
     ['contact_email', 'Email'], ['contact_address', 'Showroom address', true], ['opening_hours', 'Opening hours', true],
     ['map_embed_url', 'Google Maps embed URL']]],
-  ['Social', [['instagram_url', 'Instagram URL'], ['facebook_url', 'Facebook URL'], ['tiktok_url', 'TikTok URL']]],
+  ['Social media (icons appear in the website footer; leave empty to hide)', [['instagram_url', 'Instagram URL'], ['facebook_url', 'Facebook URL'],
+    ['tiktok_url', 'TikTok URL'], ['snapchat_url', 'Snapchat URL'], ['x_url', 'X (Twitter) URL'], ['youtube_url', 'YouTube URL'], ['linkedin_url', 'LinkedIn URL']]],
 ];
 
 export default function Settings() {
