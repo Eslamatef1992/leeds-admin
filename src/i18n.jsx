@@ -4,6 +4,8 @@ const STR = {
   en: {
     packaging: 'Packaging', pk_unit: 'Sales unit', pk_pieces: 'Pieces per box', pk_m2: 'm² per box', pk_box_kg: 'Box weight (kg)',
     pk_pallet_boxes: 'Boxes per pallet', pk_pallet_kg: 'Pallet weight (kg)', unit_M2: 'm² (square metre)', unit_PCS: 'Piece', unit_LM: 'Linear metre', unit_SET: 'Set',
+    contact_page: 'Contact page', c_title: 'Heading', c_lead: 'Intro text', c_details: 'Contact details', c_label: 'Label', c_value: 'Value',
+    c_details_note: 'Each item shows on the website with its label. Leave a value empty to hide that item.', super_only_contact: 'Only a super admin can edit the Contact page.',
     about_page: 'About page', about_intro: 'Heading and introduction', about_eyebrow: 'Small label above title', about_cards: 'Numbered cards',
     add_card: '+ Add card', card_title: 'Card title', card_text: 'Card text', no_cards: 'No cards. Add one above.',
     super_only_about: 'Only a super admin can edit the About page.',
@@ -51,6 +53,8 @@ const STR = {
   ar: {
     packaging: 'التعبئة والتغليف', pk_unit: 'وحدة البيع', pk_pieces: 'عدد القطع في الكرتونة', pk_m2: 'م² في الكرتونة', pk_box_kg: 'وزن الكرتونة (كغ)',
     pk_pallet_boxes: 'عدد الكراتين في الطبلية', pk_pallet_kg: 'وزن الطبلية (كغ)', unit_M2: 'م² (متر مربع)', unit_PCS: 'قطعة', unit_LM: 'متر طولي', unit_SET: 'طقم',
+    contact_page: 'صفحة تواصل معنا', c_title: 'العنوان', c_lead: 'نص المقدمة', c_details: 'بيانات التواصل', c_label: 'التسمية', c_value: 'القيمة',
+    c_details_note: 'يظهر كل عنصر في الموقع مع تسميته. اترك القيمة فارغة لإخفاء العنصر.', super_only_contact: 'تعديل صفحة تواصل معنا متاح للمشرف العام فقط.',
     about_page: 'صفحة من نحن', about_intro: 'العنوان والمقدمة', about_eyebrow: 'النص الصغير فوق العنوان', about_cards: 'البطاقات المرقمة',
     add_card: '+ إضافة بطاقة', card_title: 'عنوان البطاقة', card_text: 'نص البطاقة', no_cards: 'لا توجد بطاقات. أضف بطاقة من الأعلى.',
     super_only_about: 'تعديل صفحة من نحن متاح للمشرف العام فقط.',

@@ -5,8 +5,6 @@ import { useUi } from '../i18n';
 // [key, label, long text?, has Arabic version?]
 const GROUPS = [
   ['g_home', [['hero_title', 'hero_title', false, true], ['hero_subtitle', 'hero_subtitle', true, true]]],
-  ['g_contact', [['contact_phone', 'phone'], ['contact_whatsapp', 'whatsapp'], ['contact_email', 'email'],
-    ['contact_address', 'address', true, true], ['opening_hours', 'hours', true, true], ['map_embed_url', 'map']]],
   ['g_social', [['instagram_url', 'Instagram'], ['facebook_url', 'Facebook'], ['tiktok_url', 'TikTok'], ['snapchat_url', 'Snapchat'],
     ['x_url', 'X (Twitter)'], ['youtube_url', 'YouTube'], ['linkedin_url', 'LinkedIn']]],
 ];

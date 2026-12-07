@@ -168,3 +168,4 @@ fieldset.pack legend { padding: 0 6px; font-weight: 600; font-size: 13px; }
 .about-card-head b { font-size: 20px; color: var(--accent); font-weight: 500; }
 .form-actions.end { display: flex; justify-content: flex-end; margin-top: 16px; }
 @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+.about-card-head b.small-b { font-size: 15px; color: var(--text); }

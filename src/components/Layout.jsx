@@ -10,6 +10,7 @@ const links = [
   ['/messages', 'messages', '✉'],
   ['/lists', 'lists', '☰', true],
   ['/about-page', 'about_page', '❖', true],
+  ['/contact-page', 'contact_page', '☏', true],
   ['/settings', 'settings', '⚙'],
   ['/admins', 'admins', '☺'],
 ];
