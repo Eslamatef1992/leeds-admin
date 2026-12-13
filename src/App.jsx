@@ -13,6 +13,7 @@ import Lists from './pages/Lists';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import BannerPage from './pages/BannerPage';
+import HomePage from './pages/HomePage';
 
 function Private({ children }) {
   return getToken() ? children : <Navigate to="/login" replace />;
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="about-page" element={<AboutPage />} />
         <Route path="contact-page" element={<ContactPage />} />
         <Route path="banner" element={<BannerPage />} />
+        <Route path="home-page" element={<HomePage />} />
         <Route path="admins" element={<Admins />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

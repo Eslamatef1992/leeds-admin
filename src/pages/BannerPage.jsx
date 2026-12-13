@@ -4,8 +4,7 @@ import { useUi } from '../i18n';
 import { useMe } from '../me';
 import FileInput from '../components/FileInput';
 
-const KEYS = ['hero_mode', 'hero_image', 'hero_image_mobile', 'hero_video', 'hero_poster', 'hero_overlay',
-  'hero_title', 'hero_title_ar', 'hero_subtitle', 'hero_subtitle_ar'];
+const KEYS = ['hero_mode', 'hero_image', 'hero_image_mobile', 'hero_video', 'hero_poster', 'hero_overlay'];
 
 /** Home banner: default black 3D banner, an image or a video, plus its texts (super admin only). */
 export default function BannerPage() {
@@ -73,17 +72,7 @@ export default function BannerPage() {
         </div>
       </section>
 
-      <section className="card form-grid one">
-        <h2>{t('b_texts')}</h2>
-        <div className="pair">
-          <label>{t('hero_title')} · EN<input value={s.hero_title || ''} onChange={set('hero_title')} dir="ltr" /></label>
-          <label>{t('hero_title')} · ع<input value={s.hero_title_ar || ''} onChange={set('hero_title_ar')} dir="rtl" /></label>
-        </div>
-        <div className="pair">
-          <label>{t('hero_subtitle')} · EN<textarea rows={3} value={s.hero_subtitle || ''} onChange={set('hero_subtitle')} dir="ltr" /></label>
-          <label>{t('hero_subtitle')} · ع<textarea rows={3} value={s.hero_subtitle_ar || ''} onChange={set('hero_subtitle_ar')} dir="rtl" /></label>
-        </div>
-      </section>
+      <p className="muted small">{t('b_texts_moved')}</p>
       <div className="form-actions end"><button className="btn" disabled={busy}>{busy ? t('saving') : t('save')}</button></div>
     </form>
   );
