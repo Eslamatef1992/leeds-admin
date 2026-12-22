@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const STR = {
   en: {
-    view_images: 'Product page images', view_images_note: 'These fill the three buttons on the product page. Save the product after uploading.',
-    vi_default: '1. Default image', vi_default_hint: 'Shown first on the product page and on product cards.',
+    view_images: 'Product page images', view_images_note: 'The main picture on the product page. Save the product after uploading.',
+    vi_default: 'Default image', vi_default_hint: 'Shown first on the product page and on product cards.',
     vi_3d: '2. 3D tile image', vi_3d_hint: 'Shown under “3D Tile”. If empty, the interactive 3D tile is shown.',
     vi_floor: '3. On the floor image', vi_floor_hint: 'Shown under “On the Floor”. If empty, the 3D floor view is shown.',
     packaging: 'Packaging', pk_unit: 'Sales unit', pk_pieces: 'Pieces per box', pk_m2: 'm² per box', pk_box_kg: 'Box weight (kg)',
@@ -73,8 +73,8 @@ const STR = {
     theme_light: 'Light mode', theme_dark: 'Dark mode', lang: 'العربية',
   },
   ar: {
-    view_images: 'صور صفحة المنتج', view_images_note: 'تظهر هذه الصور في الأزرار الثلاثة بصفحة المنتج. احفظ المنتج بعد الرفع.',
-    vi_default: '1. الصورة الافتراضية', vi_default_hint: 'تظهر أولاً في صفحة المنتج وفي بطاقات المنتجات.',
+    view_images: 'صور صفحة المنتج', view_images_note: 'الصورة الرئيسية في صفحة المنتج. احفظ المنتج بعد الرفع.',
+    vi_default: 'الصورة الافتراضية', vi_default_hint: 'تظهر أولاً في صفحة المنتج وفي بطاقات المنتجات.',
     vi_3d: '2. صورة البلاطة ثلاثية الأبعاد', vi_3d_hint: 'تظهر عند اختيار «بلاطة ثلاثية الأبعاد». إن كانت فارغة يظهر العرض التفاعلي.',
     vi_floor: '3. صورة على الأرضية', vi_floor_hint: 'تظهر عند اختيار «على الأرضية». إن كانت فارغة يظهر عرض الأرضية ثلاثي الأبعاد.',
     packaging: 'التعبئة والتغليف', pk_unit: 'وحدة البيع', pk_pieces: 'عدد القطع في الكرتونة', pk_m2: 'م² في الكرتونة', pk_box_kg: 'وزن الكرتونة (كغ)',

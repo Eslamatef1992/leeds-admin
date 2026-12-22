@@ -192,12 +192,6 @@ export default function ProductForm() {
           <div><span className="label">{t('vi_default')}</span>
             <FileInput value={p.cover_image} onChange={(url) => setP({ ...p, cover_image: url })} />
             <small className="muted">{t('vi_default_hint')}</small></div>
-          <div><span className="label">{t('vi_3d')}</span>
-            <FileInput value={p.image_3d} onChange={(url) => setP({ ...p, image_3d: url })} />
-            <small className="muted">{t('vi_3d_hint')}</small></div>
-          <div><span className="label">{t('vi_floor')}</span>
-            <FileInput value={p.image_floor} onChange={(url) => setP({ ...p, image_floor: url })} />
-            <small className="muted">{t('vi_floor_hint')}</small></div>
         </fieldset>
         <div className="wide">
           <span className="label">{t('images')}</span>
